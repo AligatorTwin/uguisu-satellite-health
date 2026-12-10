@@ -47,8 +47,7 @@ We used the first three readings from the `+Y` panel on 23 October 2020 to check
 | 5 | 2689.26 | 4.66 |
 | 10 | 2713.68 | 4.66 |
 
-The query should flag the reading at **5 seconds**. Both neighbours are five seconds away, all three voltages are within 2,000 to 3,000 mV, and the middle current is below 50 mA.
-
+The query should identify the measurement at the **5-second** mark. Both neighboring data points are five seconds away; all three voltage values ​​fall within the range of 2,000 to 3,000 mV, while the current value at the center is below 50 mA.
 ---
 
 <sub>FINAL PROJECT / UGUISU TELEMETRY</sub>
