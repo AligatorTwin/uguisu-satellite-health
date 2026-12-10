@@ -97,6 +97,16 @@ The table below shows the first three `+Y` readings from 13 February 2021. The T
 
 The query flagged 589 readings on 13 February and 598 on 10 April for the `+Y` panel.
 
+<h2 align="center">◈ <code>04</code> / Export the Type 2 results</h2>
+
+Use the [CSV exporter](export_anomalies.py) to save the `+Y` results for the February and April sessions:
+
+```bash
+uv run --no-project python FinalProject/export_anomalies.py --db uguisu.db --session 2021-02-13 --session 2021-04-10 --output anomaly_results.csv
+```
+
+The export contains 1,187 flagged measurements. Each row includes the session date, panel ID, elapsed time in seconds, voltage in mV, and current in mA.
+
 ---
 
 <sub>FINAL PROJECT / UGUISU TELEMETRY</sub>
