@@ -25,9 +25,9 @@
 
 <h2 align="center">◈ <code>01</code> / Data preparation</h2>
 
-I'm starting with three measurement sessions from `UGUISU.xlsx`. Each CSV row will represent one panel at one point in a session. It will keep the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
+We're starting with three measurement sessions from `UGUISU.xlsx`. Each CSV row will represent one panel at one point in a session. It will keep the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
 
-I'll check for repeated combinations of session date, panel ID, and elapsed time. The 10 April 2021 sheet has 10 rows with sensor values and no timestamp. I'll report those separately so that the anomaly check can use the recorded time sequence.
+We'll check for repeated combinations of session date, panel ID, and elapsed time. The 10 April 2021 sheet has 10 rows with sensor values and no timestamp. We'll report those separately so that the anomaly check can use the recorded time sequence.
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
@@ -39,7 +39,7 @@ I'll check for repeated combinations of session date, panel ID, and elapsed time
 
 <h2 align="center">◈ <code>03</code> / First SQLite check</h2>
 
-I used the first three readings from the `+Y` panel on 23 October 2020 to check what the query should return.
+We used the first three readings from the `+Y` panel on 23 October 2020 to check what the query should return.
 
 | Elapsed time (s) | Voltage (mV) | Current (mA) |
 | ---: | ---: | ---: |
