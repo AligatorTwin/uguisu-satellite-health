@@ -27,15 +27,21 @@
 
 We begin with three measurement sessions contained in the `UGUISU.xlsx` file. Each row in the CSV file represents a specific moment for a given panel during a session. These rows include the session date, panel ID, elapsed time (in seconds), voltage (mV), current (mA), and temperature (°C).
 
-We will check for any duplicate combinations of session date, panel ID, and elapsed time. In the sheet for April 10, 2021, there are 10 rows that contain sensor values ​​but lack a timestamp. We will report these rows separately so that the anomaly detection process can account for the recorded time series.
+The importer checks for repeated combinations of session date, panel ID, and elapsed time. It reports 10 rows without timestamps in the 10 April 2021 sheet and skips them when exporting the CSV. All three sessions produce 16,300 panel readings.
+
+Download the linked workbook and run this command from the repository root:
+
+```bash
+uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
+```
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
 | Task | Evidence | Status |
 | --- | --- | --- |
-| 1 - Prepare telemetry | UGUISU workbook and first sample below | Three sessions inspected. CSV export pending. |
+| 1 - Prepare telemetry | [Excel importer](ingest.py) and first sample below | Exported 16,300 readings. Verified session totals, unique keys, and identical output on rerun. |
 | 2 - Validate the Type 2 rule | First expected result below | First case checked by hand. SQLite verification pending. |
-| 3 - Import to SQLite | Planned output in `cleaned_uguisu.csv` | Schema and repeat-import check pending. |
+| 3 - Import to SQLite | Generated `cleaned_uguisu.csv` | Schema and repeat-import check pending. |
 
 <h2 align="center">◈ <code>03</code> / First SQLite check</h2>
 
