@@ -23,13 +23,13 @@
 
 [Course module](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/07-final-project-studio.md) · [Portfolio](../README.md) · [UGUISU dataset](https://github.com/BIRDSOpenSource/EPS_dataset/blob/main/UGUISU.xlsx)
 
-## ◈ `01` / Data preparation
+<h2 align="center">◈ <code>01</code> / Data preparation</h2>
 
 I'm starting with three measurement sessions from `UGUISU.xlsx`. Each CSV row will represent one panel at one point in a session. It will keep the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
 
 I'll check for repeated combinations of session date, panel ID, and elapsed time. The 10 April 2021 sheet has 10 rows with sensor values and no timestamp. I'll report those separately so that the anomaly check can use the recorded time sequence.
 
-## ◈ `02` / Task status and evidence
+<h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
 | Task | Evidence | Status |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ I'll check for repeated combinations of session date, panel ID, and elapsed time
 | 2 - Validate the Type 2 rule | First expected result below | First case checked by hand. SQLite verification pending. |
 | 3 - Import to SQLite | Planned output in `cleaned_uguisu.csv` | Schema and repeat-import check pending. |
 
-## ◈ `03` / First SQLite check
+<h2 align="center">◈ <code>03</code> / First SQLite check</h2>
 
 I used the first three readings from the `+Y` panel on 23 October 2020 to check what the query should return.
 
