@@ -1,6 +1,6 @@
 # UGUISU telemetry and Type 2 detection
 
-The SQLite database contains all three sessions and all five panels. The dashboard CSVs cover +Y on 13 February and 10 April 2021.
+The SQLite database contains all three sessions and all five panels. The dashboard CSVs cover all five panels on 23 October 2020 and +Y on 13 February and 10 April 2021.
 
 ## Rebuild
 
@@ -31,9 +31,9 @@ Excel rows 1103–1112 on 10 April have no timestamp. Across the accepted readin
 
 | File | Rows | Purpose |
 |---|---:|---|
-| `panel_timeseries.csv` | 2,181 | All scoped measurements and their Type 2 status |
-| `type2_readings.csv` | 1,187 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
-| `type2_groups.csv` | 13 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
+| `panel_timeseries.csv` | 7,576 | All scoped measurements and their Type 2 status |
+| `type2_readings.csv` | 1,743 | Flagged measurements, the three timestamps and voltages, central current, rule and group ID |
+| `type2_groups.csv` | 20 | Consecutive flagged groups, their time bounds, counts and elapsed spans |
 
 The three status values are `flagged`, `conditions_not_met`, and `not_evaluable`. Missing required neighbours or sensor values make a measurement unevaluable. A present neighbour with a gap other than five seconds fails the time condition. Group IDs contain the session date, panel and first flagged second. The elapsed span is end minus start, so a group with one reading has a zero-second span.
 
@@ -48,5 +48,4 @@ All 1,187 flagged keys match the two reference CSVs. Among the 4.66 mA readings 
 
 The first February group, `2021-02-13/+Y/5`, contains 348 flagged readings from 5 to 1,740 seconds, a span of 1,735 seconds. Its first reading uses times 0, 5 and 10 seconds, voltages 2,573.26, 2,570.21 and 2,565.63 mV, and a central current of 4.66 mA.
 
-For 23 October, a separate check reproduced the original script's Excel row-order logic and matched the SQLite keys on all five panels. The counts were +X 0, +Y 553, +Z 2, −X 0, and −Z 1.
-
+All 556 October Type 2 keys matched the original [October export](data/anomalies_23oct2020.csv). The 7 consecutive groups were distributed across +Y (553 readings, 4 groups), +Z (2 readings, 2 groups), and -Z (1 reading, 1 group). +X and -X each contributed 1,079 time-series readings and zero Type 2 readings.

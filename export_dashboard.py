@@ -1,4 +1,4 @@
-"""Install the dashboard views and export the first delivery scope."""
+"""Install the dashboard views and export the validated sessions and panels."""
 
 import argparse
 import csv
@@ -7,8 +7,8 @@ from contextlib import closing
 from pathlib import Path
 
 VIEWS = Path(__file__).with_name("dashboard.sql")
-SCOPE = ("+Y", "2021-02-13", "2021-04-10")
-FILTER = " WHERE panel_id = ? AND session_date IN (?, ?)"
+SCOPE = ("2020-10-23", "+Y", "2021-02-13", "2021-04-10")
+FILTER = " WHERE session_date = ? OR (panel_id = ? AND session_date IN (?, ?))"
 EXPORTS = {
     "panel_timeseries": (
         "SELECT session_date, panel_id, elapsed_seconds, voltage_mv, current_ma, "
