@@ -45,7 +45,7 @@ uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
 
 <h2 align="center">◈ <code>03</code> / First SQLite check</h2>
 
-We used the first three readings from the `+Y` panel on 23 October 2020 to check what the query should return.
+The query should identify the measurement at the **5-second** mark. Both neighboring data points are five seconds away; all three voltage values ​​fall within the range of 2,000 to 3,000 mV, while the current value at the center is below 50 mA.
 
 | Elapsed time (s) | Voltage (mV) | Current (mA) |
 | ---: | ---: | ---: |
