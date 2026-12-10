@@ -35,6 +35,11 @@ Download the linked workbook and run this command from the repository root:
 ```bash
 uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
 ```
+To check one session in detail, run its data check from the repository root, for example for 10 April 2021:
+
+```bash
+uv run --with pandas --with openpyxl python FinalProject/test_10apr2021.py
+```
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
@@ -43,6 +48,20 @@ uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
 | 1 - Prepare telemetry | [Excel importer](ingest.py) and first sample below | Exported 16,300 readings. Verified session totals, unique keys, and identical output on rerun. |
 | 2 - Validate the Type 2 rule | [SQLite query](queries.sql) and sample below | Verified on 13 February and 10 April 2021. |
 | 3 - Import to SQLite | [Schema](schema.sql) and [CSV loader](load_sqlite.py) | Loading the February and April subset twice kept 10,905 readings. |
+
+**10 April 2021 data check.** Result of [test_10apr2021.py](test_10apr2021.py), the same checks as [test_23oct2020.py](test_23oct2020.py):
+
+| Check | Result |
+| --- | ---: |
+| Rows · columns | 1,111 · 37 |
+| Missing values | 10, all in `Time Stamp` |
+| Duplicate rows | 0 |
+| First · last timestamp | 0 s · 5,500 s |
+| Duplicate timestamps | 0 |
+| Sampling intervals | 1,100 × 5 s |
+| Irregular intervals | 0 |
+
+The 10 rows without a timestamp are Excel rows 1103–1112, at the end of the sheet. They have sensor values but no time, so the importer skips them. The remaining 1,101 timestamped rows give 5,505 panel readings with no blank values and no gaps.
 
 <h2 align="center">◈ <code>03</code> / First SQLite check</h2>
 
