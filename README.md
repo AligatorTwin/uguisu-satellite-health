@@ -1,13 +1,54 @@
-# UGUISU Telemetry — Final Project
+<div align="center">
 
-## Step 1 — Prepare the telemetry
+<sub>DATABASES 2026 / FINAL PROJECT / OVERVIEW</sub>
 
-Read `UGUISU.xlsx` and convert each timestamped measurement into one CSV row per panel. Preserve the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
+<h1>UGUISU <em>Telemetry and Anomaly Detection</em></h1>
 
-- Check for duplicate combinations of session date, panel ID, and elapsed time.
-- Report measurements with missing timestamps before applying the anomaly rule.
-- Generate `cleaned_uguisu.csv` for the SQLite import.
+<table>
+  <tr>
+    <td align="center"><strong>3</strong><br><sub>MEASUREMENT SESSIONS</sub></td>
+    <td align="center"><strong>3,260</strong><br><sub>TIMESTAMPED SOURCE ROWS</sub></td>
+    <td align="center"><strong>5 s</strong><br><sub>SAMPLE INTERVAL</sub></td>
+    <td align="center"><strong>+Y</strong><br><sub>FIRST PANEL TO TEST</sub></td>
+  </tr>
+</table>
 
-The first SQLite check will use the `+Y` panel. In the 23 October 2020 session, the readings at 0, 5, and 10 seconds should flag the 5-second reading under the Type 2 rule.
+<a href="#-01--data-preparation">Data preparation</a> ·
+<a href="#-02--task-status-and-evidence">Task status</a> ·
+<a href="#-03--first-sqlite-check">SQLite check</a>
 
-[Public UGUISU dataset](https://github.com/BIRDSOpenSource/EPS_dataset/blob/main/UGUISU.xlsx)
+</div>
+
+---
+
+[Course module](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/07-final-project-studio.md) · [Portfolio](../README.md) · [UGUISU dataset](https://github.com/BIRDSOpenSource/EPS_dataset/blob/main/UGUISU.xlsx)
+
+## ◈ `01` / Data preparation
+
+I'm starting with three measurement sessions from `UGUISU.xlsx`. Each CSV row will represent one panel at one point in a session. It will keep the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
+
+I'll check for repeated combinations of session date, panel ID, and elapsed time. The 10 April 2021 sheet has 10 rows with sensor values and no timestamp. I'll report those separately so that the anomaly check can use the recorded time sequence.
+
+## ◈ `02` / Task status and evidence
+
+| Task | Evidence | Status |
+| --- | --- | --- |
+| 1 - Prepare telemetry | UGUISU workbook and first sample below | Three sessions inspected. CSV export pending. |
+| 2 - Validate the Type 2 rule | First expected result below | First case checked by hand. SQLite verification pending. |
+| 3 - Import to SQLite | Planned output in `cleaned_uguisu.csv` | Schema and repeat-import check pending. |
+
+## ◈ `03` / First SQLite check
+
+I used the first three readings from the `+Y` panel on 23 October 2020 to check what the query should return.
+
+| Elapsed time (s) | Voltage (mV) | Current (mA) |
+| ---: | ---: | ---: |
+| 0 | 2660.26 | 4.66 |
+| 5 | 2689.26 | 4.66 |
+| 10 | 2713.68 | 4.66 |
+
+The query should flag the reading at **5 seconds**. Both neighbours are five seconds away, all three voltages are within 2,000 to 3,000 mV, and the middle current is below 50 mA.
+
+---
+
+<sub>FINAL PROJECT / UGUISU TELEMETRY</sub>
