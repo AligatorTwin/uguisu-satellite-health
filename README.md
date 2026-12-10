@@ -25,9 +25,9 @@
 
 <h2 align="center">◈ <code>01</code> / Data preparation</h2>
 
-We're starting with three measurement sessions from `UGUISU.xlsx`. Each CSV row will represent one panel at one point in a session. It will keep the session date, panel ID, elapsed time in seconds, voltage in mV, current in mA, and temperature in °C.
+We begin with three measurement sessions contained in the `UGUISU.xlsx` file. Each row in the CSV file represents a specific moment for a given panel during a session. These rows include the session date, panel ID, elapsed time (in seconds), voltage (mV), current (mA), and temperature (°C).
 
-We'll check for repeated combinations of session date, panel ID, and elapsed time. The 10 April 2021 sheet has 10 rows with sensor values and no timestamp. We'll report those separately so that the anomaly check can use the recorded time sequence.
+We will check for any duplicate combinations of session date, panel ID, and elapsed time. In the sheet for April 10, 2021, there are 10 rows that contain sensor values ​​but lack a timestamp. We will report these rows separately so that the anomaly detection process can account for the recorded time series.
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
 
