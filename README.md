@@ -28,14 +28,14 @@
 
 <h2 align="center">◈ <code>01</code> / Data preparation</h2>
 
-We begin with three measurement sessions contained in the `UGUISU.xlsx` file. Each row in the CSV file represents a specific moment for a given panel during a session. These rows include the session date, panel ID, elapsed time (in seconds), voltage (mV), current (mA), and temperature (°C).
+We begin with three measurement sessions contained in the `data/UGUISU.xlsx` file. Each row in the CSV file represents a specific moment for a given panel during a session. These rows include the session date, panel ID, elapsed time (in seconds), voltage (mV), current (mA), and temperature (°C).
 
 The importer checks for repeated combinations of session date, panel ID, and elapsed time. It reports 10 rows without timestamps in the 10 April 2021 sheet and skips them when exporting the CSV. All three sessions produce 16,300 panel readings.
 
-Download the linked workbook and run this command from the repository root:
+Run this command from the repository root:
 
 ```bash
-uv run --script ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
+uv run --script ingest.py data/UGUISU.xlsx --output cleaned_uguisu.csv
 ```
 To check one session in detail, run its data check from the repository root, for example for 10 April 2021:
 
