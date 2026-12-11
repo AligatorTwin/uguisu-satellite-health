@@ -4,7 +4,7 @@ The SQLite database contains all three sessions and all five panels. The dashboa
 
 ## Rebuild
 
-The source workbook is `data/UGUISU.xlsx` in the repository. Install uv and use Python with SQLite 3.37 or newer. From `FinalProject`, run these commands using a fresh `rebuild` directory.
+The source workbook is `data/UGUISU.xlsx` in the repository. Install uv and use Python with SQLite 3.37 or newer. From the repository root, run these commands using a fresh `rebuild` directory.
 
 ```sh
 mkdir rebuild
@@ -14,7 +14,7 @@ uv run --no-project python export_dashboard.py --db rebuild/uguisu.db --output-d
 uv run --no-project python manage_incidents.py --db rebuild/uguisu.db seed
 ```
 
-Choose a fresh database path when rebuilding from an updated workbook. The loader updates matching records in existing databases. Obtain the workbook from the [project data folder](https://github.com/asimarmanerdogan-crypto/Databases2026/tree/main/FinalProject/data).
+Choose a fresh database path when rebuilding from an updated workbook. The loader updates matching records in existing databases. Obtain the workbook from the [project data folder](https://github.com/AligatorTwin/uguisu-satellite-health/tree/main/data).
 
 ## Source data and quality
 
@@ -80,7 +80,7 @@ The database enforces the workflow with a status-transition trigger and checks: 
 
 ## Dashboard
 
-Run from `FinalProject`:
+Run from the repository root:
 
 ```sh
 uv run --with streamlit --with pandas --with altair streamlit run dashboard_app.py

@@ -24,7 +24,7 @@
 
 ---
 
-[Course module](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/07-final-project-studio.md) · [Portfolio](../README.md) · [UGUISU dataset](https://github.com/BIRDSOpenSource/EPS_dataset/blob/main/UGUISU.xlsx)
+[Course module](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/07-final-project-studio.md) · [Team repository](https://github.com/asimarmanerdogan-crypto/Databases2026) · [UGUISU dataset](https://github.com/BIRDSOpenSource/EPS_dataset/blob/main/UGUISU.xlsx)
 
 <h2 align="center">◈ <code>01</code> / Data preparation</h2>
 
@@ -35,12 +35,12 @@ The importer checks for repeated combinations of session date, panel ID, and ela
 Download the linked workbook and run this command from the repository root:
 
 ```bash
-uv run --script FinalProject/ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
+uv run --script ingest.py UGUISU.xlsx --output cleaned_uguisu.csv
 ```
 To check one session in detail, run its data check from the repository root, for example for 10 April 2021:
 
 ```bash
-uv run --with pandas --with openpyxl python FinalProject/test_10apr2021.py
+uv run --with pandas --with openpyxl python test_10apr2021.py
 ```
 
 <h2 align="center">◈ <code>02</code> / Task status and evidence</h2>
@@ -72,7 +72,7 @@ The 10 rows without a timestamp are Excel rows 1103–1112, at the end of the sh
 Load the generated CSV into SQLite from the repository root:
 
 ```bash
-uv run --no-project python FinalProject/load_sqlite.py cleaned_uguisu.csv --db uguisu.db
+uv run --no-project python load_sqlite.py cleaned_uguisu.csv --db uguisu.db
 ```
 
 The table below shows the first three `+Y` readings from 13 February 2021. The Type 2 query flagged the **5-second** reading. Both neighbours are five seconds away, all three voltages are between 2,000 and 3,000 mV, and the middle current is below 50 mA.
@@ -90,7 +90,7 @@ The query flagged 589 readings on 13 February and 598 on 10 April for the `+Y` p
 Use the [CSV exporter](export_anomalies.py) to save the `+Y` results for the February and April sessions:
 
 ```bash
-uv run --no-project python FinalProject/export_anomalies.py --db uguisu.db --session 2021-02-13 --session 2021-04-10 --output anomaly_results.csv
+uv run --no-project python export_anomalies.py --db uguisu.db --session 2021-02-13 --session 2021-04-10 --output anomaly_results.csv
 ```
 
 The export contains 1,187 flagged measurements. Each row includes the session date, panel ID, elapsed time in seconds, voltage in mV, and current in mA.
@@ -100,8 +100,8 @@ The export contains 1,187 flagged measurements. Each row includes the session da
 Seed the validated Type 2 groups as incidents and inspect the mission operator's worklist:
 
 ```bash
-uv run --no-project python FinalProject/manage_incidents.py --db FinalProject/uguisu.db seed
-uv run --no-project python FinalProject/manage_incidents.py --db FinalProject/uguisu.db worklist
+uv run --no-project python manage_incidents.py --db uguisu.db seed
+uv run --no-project python manage_incidents.py --db uguisu.db worklist
 ```
 
 Incidents move through `detected -> assigned -> investigating -> resolved`, and every change is recorded in `incident_events`. The `shimo_worklist` view lists unresolved critical incidents and their owner.
@@ -111,10 +111,10 @@ Incidents move through `detected -> assigned -> investigating -> resolved`, and 
 Run the app from the repository root:
 
 ```bash
-uv run --with streamlit --with pandas --with altair streamlit run FinalProject/dashboard_app.py
+uv run --with streamlit --with pandas --with altair streamlit run dashboard_app.py
 ```
 
-The app reads `FinalProject/uguisu.db` read-only. Select a session and panel to see voltage and current with Type 2 flags, the flagged groups, and the incident worklist.
+The app reads `uguisu.db` read-only. Select a session and panel to see voltage and current with Type 2 flags, the flagged groups, and the incident worklist.
 
 ---
 
