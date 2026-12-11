@@ -16,7 +16,9 @@
 <a href="#-01--data-preparation">Data preparation</a> ·
 <a href="#-02--task-status-and-evidence">Task status</a> ·
 <a href="#-03--first-sqlite-check">SQLite check</a> ·
-<a href="#-04--export-the-type-2-results">Export results</a>
+<a href="#-04--export-the-type-2-results">Export results</a> ·
+<a href="#-05--incident-workflow">Incident workflow</a> ·
+<a href="#-06--dashboard">Dashboard</a>
 
 </div>
 
@@ -48,6 +50,8 @@ uv run --with pandas --with openpyxl python FinalProject/test_10apr2021.py
 | 1 - Prepare telemetry | [Excel importer](ingest.py) and first sample below | Exported 16,300 readings. Verified session totals, unique keys, and identical output on rerun. |
 | 2 - Validate the Type 2 rule | [SQLite query](queries.sql) and sample below | Verified on 13 February and 10 April 2021. |
 | 3 - Import to SQLite | [Schema](schema.sql) and [CSV loader](load_sqlite.py) | Loading the February and April subset twice kept 10,905 readings. |
+| 4 - Incident workflow | [Incident schema](incidents.sql) and [manager](manage_incidents.py) | 20 incidents seeded from the validated Type 2 groups; status flow and Shimo worklist verified. |
+| 5 - Dashboard | [Streamlit app](dashboard_app.py) | Session and panel selector, Type 2 charts, flagged groups and incident worklist. |
 
 **10 April 2021 data check.** Result of [test_10apr2021.py](test_10apr2021.py), the same checks as [test_23oct2020.py](test_23oct2020.py):
 
@@ -90,6 +94,27 @@ uv run --no-project python FinalProject/export_anomalies.py --db uguisu.db --ses
 ```
 
 The export contains 1,187 flagged measurements. Each row includes the session date, panel ID, elapsed time in seconds, voltage in mV, and current in mA.
+
+<h2 align="center">◈ <code>05</code> / Incident workflow</h2>
+
+Seed the validated Type 2 groups as incidents and inspect the mission operator's worklist:
+
+```bash
+uv run --no-project python FinalProject/manage_incidents.py --db FinalProject/uguisu.db seed
+uv run --no-project python FinalProject/manage_incidents.py --db FinalProject/uguisu.db worklist
+```
+
+Incidents move through `detected -> assigned -> investigating -> resolved`, and every change is recorded in `incident_events`. The `shimo_worklist` view lists unresolved critical incidents and their owner.
+
+<h2 align="center">◈ <code>06</code> / Dashboard</h2>
+
+Run the app from the repository root:
+
+```bash
+uv run --with streamlit --with pandas --with altair streamlit run FinalProject/dashboard_app.py
+```
+
+The app reads `FinalProject/uguisu.db` read-only. Select a session and panel to see voltage and current with Type 2 flags, the flagged groups, and the incident worklist.
 
 ---
 
