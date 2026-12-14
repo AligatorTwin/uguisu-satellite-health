@@ -1,0 +1,7 @@
+erDiagram
+    measurement_sessions ||--o{ panel_readings : has
+    measurement_sessions ||--o{ type2_group_register : has
+    type2_group_register ||--o{ incidents : detected_as
+    operators ||--o{ incidents : assigned_to
+    incidents ||--o{ incident_events : logs
+    operators ||--o{ incident_events : performs

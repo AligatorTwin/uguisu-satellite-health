@@ -1,0 +1,57 @@
+erDiagram
+    measurement_sessions ||--o{ panel_readings : has
+    measurement_sessions ||--o{ type2_group_register : has
+    type2_group_register ||--o{ incidents : detected_as
+    operators ||--o{ incidents : assigned_to
+    incidents ||--o{ incident_events : logs
+    operators ||--o{ incident_events : performs
+
+    measurement_sessions {
+        TEXT session_date PK
+    }
+
+    panel_readings {
+        TEXT session_date PK, FK
+        TEXT panel_id PK
+        INTEGER elapsed_seconds PK
+        REAL voltage_mv
+        REAL current_ma
+        REAL temperature_c
+    }
+
+    type2_group_register {
+        TEXT session_date PK, FK
+        TEXT panel_id PK
+        INTEGER group_start_second PK
+        INTEGER group_end_second
+        INTEGER reading_count
+        INTEGER elapsed_span_seconds
+    }
+
+    operators {
+        INTEGER operator_id PK
+        TEXT name
+        TEXT role
+    }
+
+    incidents {
+        INTEGER incident_id PK
+        TEXT session_date FK
+        TEXT panel_id FK
+        INTEGER group_start_second FK
+        TEXT severity
+        TEXT status
+        INTEGER assigned_to FK
+        TEXT created_at
+        TEXT updated_at
+        TEXT resolution
+    }
+
+    incident_events {
+        INTEGER event_id PK
+        INTEGER incident_id FK
+        TEXT event_type
+        INTEGER operator_id FK
+        TEXT note
+        TEXT event_time
+    }
