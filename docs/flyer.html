@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGUISU Satellite Health Monitoring · Flyer</title>
+<style>
+  :root {
+    --paper: #F4F1E8;
+    --ink: #0A0D0B;
+    --muted: #565E57;
+    --hair: rgba(10, 13, 11, 0.18);
+    --accent: #FF4B12;
+    --accent-text: #C83700;
+    --dark-muted: #9BA39C;
+    --display: "Bahnschrift", "DIN Alternate", "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); font-family: var(--display); color: var(--ink); }
+  .stage { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 24px; background: #DCD8CD; }
+  .fit { position: relative; width: 210mm; height: 297mm; }
+  .sheet {
+    position: absolute; top: 0; left: 0; width: 210mm; height: 297mm;
+    background: var(--paper); color: var(--ink);
+    display: grid; grid-template-columns: 1fr 56mm;
+    transform-origin: top left; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(10, 13, 11, .10), 0 12px 28px rgba(10, 13, 11, .10);
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  .main { padding: 12mm 11mm 10mm 13mm; display: flex; flex-direction: column; min-width: 0; }
+  .topline {
+    display: flex; justify-content: space-between; gap: 4mm;
+    font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase;
+    border-bottom: 1px solid var(--ink); padding-bottom: 3mm;
+  }
+  .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; margin-top: 7mm; }
+  h1 {
+    font-family: var(--display); font-size: 86pt; line-height: .78; letter-spacing: -.02em;
+    font-weight: 700; font-stretch: 75%; margin: 0;
+  }
+  .subtitle { font-size: 16.5pt; line-height: 1.1; margin: 3.5mm 0 0; font-weight: 600; }
+  .hero-note {
+    font-family: var(--mono); font-size: 6.8pt; line-height: 1.55; color: var(--muted);
+    text-align: right; margin: 0 0 1.5mm; white-space: nowrap;
+  }
+  .statement {
+    display: grid; grid-template-columns: 1.08fr .92fr; gap: 8mm; align-items: start;
+    border-top: 1px solid var(--hair); margin-top: 7mm; padding-top: 5mm;
+  }
+  .statement h2 { font-size: 30pt; line-height: 1.02; letter-spacing: -.015em; font-weight: 700; margin: 0; }
+  .accent { color: var(--accent-text); }
+  .lede { font-size: 9pt; line-height: 1.52; margin: 0; color: var(--ink); }
+  .chart-section { border-top: 1px solid var(--hair); margin-top: 6mm; padding-top: 3.5mm; }
+  .chart-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 4mm;
+    font-family: var(--mono); font-size: 6.8pt; letter-spacing: .03em;
+    color: var(--muted);
+  }
+  .legend { display: flex; align-items: center; gap: 1.5mm; white-space: nowrap; }
+  .dot { display: inline-block; width: 2.2mm; height: 2.2mm; background: var(--accent); border-radius: 50%; }
+  .chart { margin-top: 1.5mm; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .caption { font-family: var(--mono); font-size: 6.8pt; line-height: 1.45; color: var(--muted); margin: 1.2mm 0 0; }
+  .lower {
+    display: grid; grid-template-columns: 1.12fr .88fr; gap: 8mm;
+    border-top: 1px solid var(--hair); margin-top: 4.5mm; padding-top: 4mm;
+  }
+  .lower h3 { font-size: 11pt; font-weight: 700; margin: 0 0 2.2mm; }
+  .rule ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.7mm; }
+  .rule li { display: grid; grid-template-columns: 6mm 1fr; font-size: 8.4pt; line-height: 1.35; }
+  .rule li span { font-family: var(--mono); font-size: 6.4pt; color: var(--muted); padding-top: .5mm; }
+  .stack ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2mm; }
+  .stack li { position: relative; padding-left: 3mm; font-size: 8pt; line-height: 1.35; }
+  .stack li::before { content: ""; position: absolute; left: 0; top: 1.2mm; width: 1.1mm; height: 1.1mm; background: var(--ink); }
+  .stack-foot { font-family: var(--mono); font-size: 6pt; color: var(--muted); margin: 2.2mm 0 0; line-height: 1.45; }
+  .closing { margin-top: auto; padding-top: 8mm; font-size: 15.5pt; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+  .foot { border-top: 1px solid var(--hair); padding-top: 3.8mm; margin-top: 5mm; }
+  .team-label { font-family: var(--mono); font-size: 6.3pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.2mm; }
+  .team-names { font-size: 7.4pt; line-height: 1.5; margin: 0; }
+  .rail { background: var(--ink); color: var(--paper); padding: 11mm 8mm 10mm; display: flex; flex-direction: column; }
+  .rail-top { display: flex; flex-direction: column; }
+  .rail-top .mono:first-child { font-family: var(--mono); font-size: 6.3pt; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .orbit { width: 40mm; height: 40mm; margin: 6mm auto 3mm; display: block; }
+  .rail-caption { font-family: var(--mono); font-size: 6pt; line-height: 1.55; color: var(--dark-muted); }
+  .stats { display: flex; flex-direction: column; margin-top: 8mm; }
+  .stat { border-top: 1px solid rgba(244, 241, 232, .22); padding: 3.6mm 0; }
+  .stat:last-child { border-bottom: 1px solid rgba(244, 241, 232, .22); }
+  .num { display: block; font-family: var(--display); font-size: 25pt; line-height: .95; letter-spacing: -.01em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .label { display: block; font-family: var(--mono); font-size: 6.2pt; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 1.6mm; }
+  .note { display: block; font-family: var(--mono); font-size: 5.8pt; line-height: 1.4; color: var(--dark-muted); margin-top: .8mm; }
+  .rail-foot { margin-top: auto; border-top: 1px solid rgba(244, 241, 232, .22); padding-top: 4mm; }
+  .rail-foot .mono { font-family: var(--mono); font-size: 6.2pt; letter-spacing: .08em; text-transform: uppercase; color: var(--dark-muted); }
+  .qr { display: block; width: 27mm; height: 27mm; margin: 2.5mm 0; background: var(--paper); }
+  .qr img { display: block; width: 100%; height: 100%; }
+  .repo { display: block; font-family: var(--mono); font-size: 6pt; line-height: 1.45; color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(244, 241, 232, .35); }
+  .repo:hover { border-bottom-color: var(--accent); }
+  .repo:focus-visible, .qr:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .stage { padding: 0; display: block; background: #fff; }
+    .fit { width: 210mm !important; height: 297mm !important; position: static; }
+    .sheet { position: static !important; transform: none !important; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="fit">
+    <article class="sheet">
+      <div class="main">
+        <header class="topline">
+          <span>Databases 2026 / Final Project</span>
+          <span>BIRDS 1U CubeSat / 10 cm</span>
+        </header>
+
+        <section class="hero">
+          <div>
+            <h1>UGUISU</h1>
+            <p class="subtitle">Satellite health monitoring</p>
+          </div>
+          <p class="hero-note">Real BIRDS telemetry<br>One validated SQL rule<br>No eclipse false alarms</p>
+        </section>
+
+        <section class="statement">
+          <h2>Normal voltage.<br><span class="accent">Dead current.</span></h2>
+          <p class="lede">One solar panel on UGUISU has a damaged cell: voltage looks plausible, current collapses, and the panel produces almost no power. Eclipses also drop current, so a low-current alarm would flag 1,100 of 1,101 readings on +Y. The Type 2 rule adds the voltage window and narrows that session to 598 real flags.</p>
+        </section>
+
+        <section class="chart-section">
+          <div class="chart-head">
+            <span>Real telemetry · 2021-04-10 · +Y · 650–1,450 s</span>
+            <span class="legend"><i class="dot"></i>flagged</span>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Real voltage and current trace for panel +Y on 10 April 2021, 650 to 1450 seconds. Voltage moves in and out of the 2 to 3 volt window; current stays near 4.66 milliamps; orange points are flagged readings.">
+<line x1="46.0" y1="14" x2="46.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<text x="46.0" y="282" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#565E57">650</text>
+<line x1="119.0" y1="14" x2="119.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<line x1="192.0" y1="14" x2="192.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<text x="192.0" y="282" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#565E57">850</text>
+<line x1="265.0" y1="14" x2="265.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<line x1="338.0" y1="14" x2="338.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<text x="338.0" y="282" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#565E57">1050</text>
+<line x1="411.0" y1="14" x2="411.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<line x1="484.0" y1="14" x2="484.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<text x="484.0" y="282" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#565E57">1250</text>
+<line x1="557.0" y1="14" x2="557.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<line x1="630.0" y1="14" x2="630.0" y2="262" stroke="#0A0D0B" stroke-opacity="0.10" stroke-width="0.8"/>
+<text x="630.0" y="282" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#565E57">1450</text>
+<rect x="46" y="27.9" width="584" height="34.7" fill="#0A0D0B" fill-opacity="0.055"/>
+<line x1="46" y1="27.9" x2="630" y2="27.9" stroke="#0A0D0B" stroke-opacity="0.28" stroke-width="0.7" stroke-dasharray="2 3"/>
+<line x1="46" y1="62.6" x2="630" y2="62.6" stroke="#0A0D0B" stroke-opacity="0.28" stroke-width="0.7" stroke-dasharray="2 3"/>
+<text x="50" y="24.9" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" fill="#565E57">3,000 mV</text>
+<text x="50" y="70.6" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" fill="#565E57">2,000 mV</text>
+<line x1="46" y1="132" x2="630" y2="132" stroke="#0A0D0B" stroke-opacity="0.30" stroke-width="0.8"/>
+<line x1="46" y1="262" x2="630" y2="262" stroke="#0A0D0B" stroke-opacity="0.30" stroke-width="0.8"/>
+<text x="46" y="10" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" letter-spacing="0.6" fill="#565E57">VOLTAGE (mV)</text>
+<text x="46" y="164" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" letter-spacing="0.6" fill="#565E57">CURRENT (mA)</text>
+<polyline points="46.0,37.9 49.6,38.4 53.3,38.9 57.0,39.6 60.6,40.2 64.2,40.8 67.9,41.6 71.5,42.5 75.2,43.6 78.8,44.7 82.5,46.1 86.2,47.7 89.8,48.7 93.5,48.7 97.1,48.5 100.8,48.3 104.4,48.2 108.0,48.1 111.7,48.1 115.3,48.1 119.0,48.1 122.7,48.3 126.3,48.4 129.9,48.6 133.6,48.7 137.2,48.9 140.9,49.1 144.6,49.3 148.2,49.5 151.8,49.7 155.5,49.9 159.2,50.1 162.8,50.4 166.4,50.6 170.1,50.9 173.8,51.2 177.4,51.5 181.1,51.9 184.7,52.2 188.3,52.7 192.0,53.1 195.6,53.7 199.3,54.2 202.9,54.9 206.6,55.5 210.2,56.4 213.9,57.6 217.6,59.0 221.2,60.6 224.9,62.5 228.5,65.2 232.1,69.7 235.8,78.1 239.4,83.3 243.1,85.9 246.8,86.8 250.4,83.3 254.1,55.4 257.7,46.8 261.4,43.8 265.0,41.6 268.6,40.0 272.3,38.8 275.9,37.9 279.6,37.1 283.2,36.4 286.9,36.0 290.6,35.5 294.2,35.1 297.9,34.9 301.5,34.5 305.1,34.3 308.8,34.1 312.4,34.1 316.1,34.1 319.8,33.9 323.4,34.1 327.1,34.2 330.7,34.3 334.4,34.5 338.0,35.0 341.6,35.2 345.3,35.2 349.0,36.0 352.6,36.3 356.2,36.7 359.9,37.1 363.5,37.6 367.2,38.0 370.9,38.6 374.5,39.0 378.1,39.6 381.8,40.2 385.5,40.9 389.1,41.6 392.8,42.5 396.4,43.5 400.0,44.5 403.7,46.0 407.4,47.9 411.0,50.7 414.6,50.7 418.3,56.9 422.0,57.7 425.6,58.8 429.2,59.6 432.9,60.4 436.5,61.2 440.2,62.1 443.9,63.0 447.5,64.0 451.1,65.1 454.8,66.1 458.5,67.4 462.1,69.1 465.8,70.9 469.4,73.5 473.0,77.5 476.7,81.0 480.4,84.0 484.0,85.9 487.6,86.9 491.3,87.6 495.0,87.9 498.6,88.0 502.2,88.1 505.9,88.1 509.5,88.0 513.2,87.9 516.9,88.0 520.5,88.0 524.1,87.9 527.8,87.8 531.5,87.7 535.1,87.6 538.8,87.5 542.4,87.4 546.0,87.2 549.7,86.9 553.4,86.9 557.0,85.8 560.6,84.4 564.3,82.5 568.0,78.0 571.6,53.1 575.2,45.0 578.9,42.1 582.5,39.9 586.2,38.6 589.9,37.2 593.5,36.4 597.1,35.8 600.8,35.1 604.5,34.6 608.1,34.3 611.8,33.9 615.4,33.6 619.0,33.5 622.7,33.4 626.4,33.4 630.0,33.4" fill="none" stroke="#0A0D0B" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="37.9" r="1.7" fill="#FF4B12"/>
+<circle cx="49.6" cy="38.4" r="1.7" fill="#FF4B12"/>
+<circle cx="53.3" cy="38.9" r="1.7" fill="#FF4B12"/>
+<circle cx="57.0" cy="39.6" r="1.7" fill="#FF4B12"/>
+<circle cx="60.6" cy="40.2" r="1.7" fill="#FF4B12"/>
+<circle cx="64.2" cy="40.8" r="1.7" fill="#FF4B12"/>
+<circle cx="67.9" cy="41.6" r="1.7" fill="#FF4B12"/>
+<circle cx="71.5" cy="42.5" r="1.7" fill="#FF4B12"/>
+<circle cx="75.2" cy="43.6" r="1.7" fill="#FF4B12"/>
+<circle cx="78.8" cy="44.7" r="1.7" fill="#FF4B12"/>
+<circle cx="82.5" cy="46.1" r="1.7" fill="#FF4B12"/>
+<circle cx="86.2" cy="47.7" r="1.7" fill="#FF4B12"/>
+<circle cx="89.8" cy="48.7" r="1.7" fill="#FF4B12"/>
+<circle cx="93.5" cy="48.7" r="1.7" fill="#FF4B12"/>
+<circle cx="97.1" cy="48.5" r="1.7" fill="#FF4B12"/>
+<circle cx="100.8" cy="48.3" r="1.7" fill="#FF4B12"/>
+<circle cx="104.4" cy="48.2" r="1.7" fill="#FF4B12"/>
+<circle cx="108.0" cy="48.1" r="1.7" fill="#FF4B12"/>
+<circle cx="111.7" cy="48.1" r="1.7" fill="#FF4B12"/>
+<circle cx="115.3" cy="48.1" r="1.7" fill="#FF4B12"/>
+<circle cx="119.0" cy="48.1" r="1.7" fill="#FF4B12"/>
+<circle cx="122.7" cy="48.3" r="1.7" fill="#FF4B12"/>
+<circle cx="126.3" cy="48.4" r="1.7" fill="#FF4B12"/>
+<circle cx="129.9" cy="48.6" r="1.7" fill="#FF4B12"/>
+<circle cx="133.6" cy="48.7" r="1.7" fill="#FF4B12"/>
+<circle cx="137.2" cy="48.9" r="1.7" fill="#FF4B12"/>
+<circle cx="140.9" cy="49.1" r="1.7" fill="#FF4B12"/>
+<circle cx="144.6" cy="49.3" r="1.7" fill="#FF4B12"/>
+<circle cx="148.2" cy="49.5" r="1.7" fill="#FF4B12"/>
+<circle cx="151.8" cy="49.7" r="1.7" fill="#FF4B12"/>
+<circle cx="155.5" cy="49.9" r="1.7" fill="#FF4B12"/>
+<circle cx="159.2" cy="50.1" r="1.7" fill="#FF4B12"/>
+<circle cx="162.8" cy="50.4" r="1.7" fill="#FF4B12"/>
+<circle cx="166.4" cy="50.6" r="1.7" fill="#FF4B12"/>
+<circle cx="170.1" cy="50.9" r="1.7" fill="#FF4B12"/>
+<circle cx="173.8" cy="51.2" r="1.7" fill="#FF4B12"/>
+<circle cx="177.4" cy="51.5" r="1.7" fill="#FF4B12"/>
+<circle cx="181.1" cy="51.9" r="1.7" fill="#FF4B12"/>
+<circle cx="184.7" cy="52.2" r="1.7" fill="#FF4B12"/>
+<circle cx="188.3" cy="52.7" r="1.7" fill="#FF4B12"/>
+<circle cx="192.0" cy="53.1" r="1.7" fill="#FF4B12"/>
+<circle cx="195.6" cy="53.7" r="1.7" fill="#FF4B12"/>
+<circle cx="199.3" cy="54.2" r="1.7" fill="#FF4B12"/>
+<circle cx="202.9" cy="54.9" r="1.7" fill="#FF4B12"/>
+<circle cx="206.6" cy="55.5" r="1.7" fill="#FF4B12"/>
+<circle cx="210.2" cy="56.4" r="1.7" fill="#FF4B12"/>
+<circle cx="213.9" cy="57.6" r="1.7" fill="#FF4B12"/>
+<circle cx="217.6" cy="59.0" r="1.7" fill="#FF4B12"/>
+<circle cx="221.2" cy="60.6" r="1.7" fill="#FF4B12"/>
+<circle cx="257.7" cy="46.8" r="1.7" fill="#FF4B12"/>
+<circle cx="261.4" cy="43.8" r="1.7" fill="#FF4B12"/>
+<circle cx="265.0" cy="41.6" r="1.7" fill="#FF4B12"/>
+<circle cx="268.6" cy="40.0" r="1.7" fill="#FF4B12"/>
+<circle cx="272.3" cy="38.8" r="1.7" fill="#FF4B12"/>
+<circle cx="275.9" cy="37.9" r="1.7" fill="#FF4B12"/>
+<circle cx="279.6" cy="37.1" r="1.7" fill="#FF4B12"/>
+<circle cx="283.2" cy="36.4" r="1.7" fill="#FF4B12"/>
+<circle cx="286.9" cy="36.0" r="1.7" fill="#FF4B12"/>
+<circle cx="290.6" cy="35.5" r="1.7" fill="#FF4B12"/>
+<circle cx="294.2" cy="35.1" r="1.7" fill="#FF4B12"/>
+<circle cx="297.9" cy="34.9" r="1.7" fill="#FF4B12"/>
+<circle cx="301.5" cy="34.5" r="1.7" fill="#FF4B12"/>
+<circle cx="305.1" cy="34.3" r="1.7" fill="#FF4B12"/>
+<circle cx="308.8" cy="34.1" r="1.7" fill="#FF4B12"/>
+<circle cx="312.4" cy="34.1" r="1.7" fill="#FF4B12"/>
+<circle cx="316.1" cy="34.1" r="1.7" fill="#FF4B12"/>
+<circle cx="319.8" cy="33.9" r="1.7" fill="#FF4B12"/>
+<circle cx="323.4" cy="34.1" r="1.7" fill="#FF4B12"/>
+<circle cx="327.1" cy="34.2" r="1.7" fill="#FF4B12"/>
+<circle cx="330.7" cy="34.3" r="1.7" fill="#FF4B12"/>
+<circle cx="334.4" cy="34.5" r="1.7" fill="#FF4B12"/>
+<circle cx="338.0" cy="35.0" r="1.7" fill="#FF4B12"/>
+<circle cx="341.6" cy="35.2" r="1.7" fill="#FF4B12"/>
+<circle cx="345.3" cy="35.2" r="1.7" fill="#FF4B12"/>
+<circle cx="349.0" cy="36.0" r="1.7" fill="#FF4B12"/>
+<circle cx="352.6" cy="36.3" r="1.7" fill="#FF4B12"/>
+<circle cx="356.2" cy="36.7" r="1.7" fill="#FF4B12"/>
+<circle cx="359.9" cy="37.1" r="1.7" fill="#FF4B12"/>
+<circle cx="363.5" cy="37.6" r="1.7" fill="#FF4B12"/>
+<circle cx="367.2" cy="38.0" r="1.7" fill="#FF4B12"/>
+<circle cx="370.9" cy="38.6" r="1.7" fill="#FF4B12"/>
+<circle cx="374.5" cy="39.0" r="1.7" fill="#FF4B12"/>
+<circle cx="378.1" cy="39.6" r="1.7" fill="#FF4B12"/>
+<circle cx="381.8" cy="40.2" r="1.7" fill="#FF4B12"/>
+<circle cx="385.5" cy="40.9" r="1.7" fill="#FF4B12"/>
+<circle cx="389.1" cy="41.6" r="1.7" fill="#FF4B12"/>
+<circle cx="392.8" cy="42.5" r="1.7" fill="#FF4B12"/>
+<circle cx="396.4" cy="43.5" r="1.7" fill="#FF4B12"/>
+<circle cx="400.0" cy="44.5" r="1.7" fill="#FF4B12"/>
+<circle cx="403.7" cy="46.0" r="1.7" fill="#FF4B12"/>
+<circle cx="407.4" cy="47.9" r="1.7" fill="#FF4B12"/>
+<circle cx="411.0" cy="50.7" r="1.7" fill="#FF4B12"/>
+<circle cx="414.6" cy="50.7" r="1.7" fill="#FF4B12"/>
+<circle cx="418.3" cy="56.9" r="1.7" fill="#FF4B12"/>
+<circle cx="422.0" cy="57.7" r="1.7" fill="#FF4B12"/>
+<circle cx="425.6" cy="58.8" r="1.7" fill="#FF4B12"/>
+<circle cx="429.2" cy="59.6" r="1.7" fill="#FF4B12"/>
+<circle cx="432.9" cy="60.4" r="1.7" fill="#FF4B12"/>
+<circle cx="436.5" cy="61.2" r="1.7" fill="#FF4B12"/>
+<circle cx="575.2" cy="45.0" r="1.7" fill="#FF4B12"/>
+<circle cx="578.9" cy="42.1" r="1.7" fill="#FF4B12"/>
+<circle cx="582.5" cy="39.9" r="1.7" fill="#FF4B12"/>
+<circle cx="586.2" cy="38.6" r="1.7" fill="#FF4B12"/>
+<circle cx="589.9" cy="37.2" r="1.7" fill="#FF4B12"/>
+<circle cx="593.5" cy="36.4" r="1.7" fill="#FF4B12"/>
+<circle cx="597.1" cy="35.8" r="1.7" fill="#FF4B12"/>
+<circle cx="600.8" cy="35.1" r="1.7" fill="#FF4B12"/>
+<circle cx="604.5" cy="34.6" r="1.7" fill="#FF4B12"/>
+<circle cx="608.1" cy="34.3" r="1.7" fill="#FF4B12"/>
+<circle cx="611.8" cy="33.9" r="1.7" fill="#FF4B12"/>
+<circle cx="615.4" cy="33.6" r="1.7" fill="#FF4B12"/>
+<circle cx="619.0" cy="33.5" r="1.7" fill="#FF4B12"/>
+<circle cx="622.7" cy="33.4" r="1.7" fill="#FF4B12"/>
+<circle cx="626.4" cy="33.4" r="1.7" fill="#FF4B12"/>
+<circle cx="630.0" cy="33.4" r="1.7" fill="#FF4B12"/>
+<polyline points="46.0,255.7 49.6,255.7 53.3,255.7 57.0,230.7 60.6,255.7 64.2,255.7 67.9,255.7 71.5,255.7 75.2,255.7 78.8,255.7 82.5,255.7 86.2,255.7 89.8,255.7 93.5,255.7 97.1,255.7 100.8,255.7 104.4,255.7 108.0,255.7 111.7,255.7 115.3,255.7 119.0,255.7 122.7,255.7 126.3,255.7 129.9,255.7 133.6,255.7 137.2,255.7 140.9,255.7 144.6,255.7 148.2,255.7 151.8,255.7 155.5,255.7 159.2,255.7 162.8,255.7 166.4,255.7 170.1,255.7 173.8,255.7 177.4,255.7 181.1,255.7 184.7,255.7 188.3,255.7 192.0,255.7 195.6,255.7 199.3,255.7 202.9,255.7 206.6,255.7 210.2,255.7 213.9,255.7 217.6,255.7 221.2,255.7 224.9,255.7 228.5,255.7 232.1,255.7 235.8,255.7 239.4,255.7 243.1,255.7 246.8,255.7 250.4,255.7 254.1,255.7 257.7,255.7 261.4,255.7 265.0,255.7 268.6,255.7 272.3,255.7 275.9,255.7 279.6,255.7 283.2,255.7 286.9,255.7 290.6,255.7 294.2,255.7 297.9,255.7 301.5,255.7 305.1,255.7 308.8,255.7 312.4,255.7 316.1,255.7 319.8,255.7 323.4,255.7 327.1,255.7 330.7,255.7 334.4,255.7 338.0,255.7 341.6,255.7 345.3,255.7 349.0,255.7 352.6,255.7 356.2,255.7 359.9,255.7 363.5,255.7 367.2,255.7 370.9,255.7 374.5,255.7 378.1,255.7 381.8,255.7 385.5,255.7 389.1,255.7 392.8,255.7 396.4,255.7 400.0,255.7 403.7,255.7 407.4,255.7 411.0,255.7 414.6,255.7 418.3,255.7 422.0,255.7 425.6,255.7 429.2,255.7 432.9,255.7 436.5,255.7 440.2,255.7 443.9,255.7 447.5,255.7 451.1,255.7 454.8,255.7 458.5,255.7 462.1,255.7 465.8,255.7 469.4,255.7 473.0,255.7 476.7,255.7 480.4,255.7 484.0,255.7 487.6,255.7 491.3,255.7 495.0,255.7 498.6,255.7 502.2,255.7 505.9,255.7 509.5,255.7 513.2,255.7 516.9,255.7 520.5,255.7 524.1,255.7 527.8,255.7 531.5,262.0 535.1,255.7 538.8,255.7 542.4,255.7 546.0,255.7 549.7,255.7 553.4,255.7 557.0,262.0 560.6,255.7 564.3,255.7 568.0,255.7 571.6,255.7 575.2,255.7 578.9,255.7 582.5,255.7 586.2,255.7 589.9,255.7 593.5,255.7 597.1,255.7 600.8,255.7 604.5,255.7 608.1,255.7 611.8,255.7 615.4,255.7 619.0,255.7 622.7,255.7 626.4,255.7 630.0,255.7" fill="none" stroke="#0A0D0B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="46" y1="194.9" x2="630" y2="194.9" stroke="#FF4B12" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="630" y="190.9" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" fill="#565E57">50 mA rule threshold</text>
+<text x="119.0" y="249.7" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" fill="#565E57">4.66 mA</text>
+<line x1="46.0" y1="262" x2="46.0" y2="265" stroke="#0A0D0B" stroke-opacity="0.45" stroke-width="0.8"/>
+<line x1="192.0" y1="262" x2="192.0" y2="265" stroke="#0A0D0B" stroke-opacity="0.45" stroke-width="0.8"/>
+<line x1="338.0" y1="262" x2="338.0" y2="265" stroke="#0A0D0B" stroke-opacity="0.45" stroke-width="0.8"/>
+<line x1="484.0" y1="262" x2="484.0" y2="265" stroke="#0A0D0B" stroke-opacity="0.45" stroke-width="0.8"/>
+<line x1="630.0" y1="262" x2="630.0" y2="265" stroke="#0A0D0B" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="630" y="294" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8.5" fill="#565E57">ELAPSED TIME (s)</text>
+</svg>
+          </div>
+          <p class="caption">Voltage moves in and out of the 2–3 V window; current stays pinned near 4.66 mA. Orange points are flagged readings. Source: panel_readings, 16,300 rows.</p>
+        </section>
+
+        <section class="lower">
+          <div class="rule">
+            <h3>The Type 2 rule</h3>
+            <ol>
+              <li><span>01</span><span>Three consecutive samples, 5 seconds apart</span></li>
+              <li><span>02</span><span>All three voltages between 2,000 and 3,000 mV</span></li>
+              <li><span>03</span><span>Middle current below 50 mA</span></li>
+            </ol>
+          </div>
+          <div class="stack">
+            <h3>Under the hood</h3>
+            <ul>
+              <li>SQLite STRICT tables, composite key</li>
+              <li>LAG / LEAD window functions</li>
+              <li>Trigger-enforced incident flow</li>
+              <li>Streamlit operations dashboard</li>
+            </ul>
+            <p class="stack-foot">Excel → CSV → SQLite → SQL views → dashboard</p>
+          </div>
+        </section>
+
+        <p class="closing">One real satellite.<br>One validated rule.<br>One operator workflow.</p>
+
+        <footer class="foot">
+          <p class="team-label">Team UGUISU</p>
+          <p class="team-names">Asim Arman Erdogan · Habiba Darwish · Asmin Metin · Gülnisa Koçu<br>Yara Ajak · Muhammad Ajak · Muhammad Ubaid Ur Rehman</p>
+        </footer>
+      </div>
+
+      <aside class="rail">
+        <div class="rail-top">
+          <span class="mono">Signal / 01</span>
+          <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true">
+            <ellipse cx="100" cy="110" rx="86" ry="54" fill="none" stroke="#F4F1E8" stroke-opacity=".28" stroke-width="1" transform="rotate(-18 100 110)"/>
+            <ellipse cx="100" cy="110" rx="86" ry="54" fill="none" stroke="#F4F1E8" stroke-opacity=".12" stroke-width="1" transform="rotate(22 100 110)"/>
+            <rect x="76" y="76" width="48" height="48" fill="none" stroke="#F4F1E8" stroke-width="1.5"/>
+            <line x1="92" y1="76" x2="92" y2="124" stroke="#F4F1E8" stroke-opacity=".55"/>
+            <line x1="108" y1="76" x2="108" y2="124" stroke="#F4F1E8" stroke-opacity=".55"/>
+            <line x1="76" y1="92" x2="124" y2="92" stroke="#F4F1E8" stroke-opacity=".55"/>
+            <line x1="76" y1="108" x2="124" y2="108" stroke="#F4F1E8" stroke-opacity=".55"/>
+            <line x1="124" y1="76" x2="154" y2="46" stroke="#F4F1E8" stroke-width="1.2"/>
+            <circle cx="154" cy="46" r="2.2" fill="#FF4B12"/>
+            <circle cx="176" cy="121" r="3.2" fill="#FF4B12"/>
+            <line x1="76" y1="138" x2="124" y2="138" stroke="#F4F1E8" stroke-opacity=".35" stroke-width=".8"/>
+            <line x1="76" y1="135" x2="76" y2="141" stroke="#F4F1E8" stroke-opacity=".35" stroke-width=".8"/>
+            <line x1="124" y1="135" x2="124" y2="141" stroke="#F4F1E8" stroke-opacity=".35" stroke-width=".8"/>
+            <text x="100" y="150" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#9BA39C">10 CM</text>
+          </svg>
+          <span class="rail-caption">BIRDS EPS dataset<br>MIT licence</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="num">16,300</span><span class="label">Readings</span><span class="note">3 sessions · 5 panels</span></div>
+          <div class="stat"><span class="num">1,743</span><span class="label">Flagged readings</span><span class="note">validated dashboard scope</span></div>
+          <div class="stat"><span class="num">25</span><span class="label">Detected groups</span><span class="note">consecutive anomaly runs</span></div>
+          <div class="stat"><span class="num">20</span><span class="label">Incidents</span><span class="note">7 critical</span></div>
+        </div>
+
+        <div class="rail-foot">
+          <span class="mono">Scan for source</span>
+          <a class="qr" href="https://github.com/AligatorTwin/uguisu-satellite-health" aria-label="Open the UGUISU project repository on GitHub">
+            <img src="data:image/png;base64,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" alt="QR code linking to the UGUISU project repository">
+          </a>
+          <a class="repo" href="https://github.com/AligatorTwin/uguisu-satellite-health">github.com/AligatorTwin/<br>uguisu-satellite-health</a>
+        </div>
+      </aside>
+    </article>
+  </div>
+</div>
+<script>
+  (function () {
+    var sheet = document.querySelector('.sheet');
+    var fit = document.querySelector('.fit');
+    var width = 210 * 96 / 25.4;
+    var height = 297 * 96 / 25.4;
+    function layout() {
+      var available = Math.max(280, window.innerWidth - 48);
+      var scale = Math.min(1, available / width);
+      fit.style.width = (width * scale) + 'px';
+      fit.style.height = (height * scale) + 'px';
+      sheet.style.transform = 'scale(' + scale + ')';
+    }
+    window.addEventListener('resize', layout);
+    layout();
+  })();
+</script>
+</body>
+</html>

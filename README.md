@@ -203,6 +203,7 @@ The app reads `uguisu.db` read-only. Select a session and panel to see voltage a
 | [Pitch playbook](docs/pitch-playbook.md) | Timings, roles, demo steps, fallback and Q&A |
 | [Slides](docs/slides.md) | Slide outline with the two mandatory slides |
 | [Pitch deck](docs/uguisu-pitch.pptx) | Editable 10-slide PowerPoint, ready to rehearse |
+| [Flyer](docs/flyer.html) | One-page A4 flyer for the fair; printable [PDF](docs/flyer.pdf) |
 
 Reproduce the evidence with `uv run --no-project python docs/verify_evidence.py`.
 
