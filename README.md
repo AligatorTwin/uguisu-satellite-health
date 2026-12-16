@@ -56,7 +56,7 @@ Proposed role split; confirm the assignments with the whole team before Thursday
 | Type 2 SQL | `queries.sql`, session validation | Habiba | Done |
 | SQLite schema | `schema.sql`, `load_sqlite.py` | Ubaid | Done |
 | Incident workflow | `incidents.sql`, `manage_incidents.py`, 20 incidents | Ubaid | Done |
-| Dashboard | `dashboard_app.py` | Gülnisa, Ubaid | Draft v1 |
+| Dashboard | `dashboard_app.py`, `dashboard_*.py`, `overview_component.*` | Gülnisa, Ubaid | Done |
 | Evidence | `docs/evidence.md`, `docs/verify_evidence.py` | Ubaid | Draft |
 | Pitch | `docs/slides.md`, `docs/pitch-playbook.md` | Yara | Draft |
 | Portfolio | individual reflections and links | Everyone | Due 9 Jan 2027 |
@@ -99,7 +99,7 @@ Verify the evidence:
 
 ```bash
 uv run --no-project python docs/verify_evidence.py
-uv run --with streamlit --with pandas --with altair python docs/test_dashboard.py
+uv run --with streamlit --with pandas --with plotly python docs/test_dashboard.py
 ```
 
 For a fresh copy, use a `rebuild/` directory as shown in [SQL_HANDOFF.md](SQL_HANDOFF.md). Run the dashboard with the command in section 06.
@@ -129,7 +129,7 @@ uv run --with pandas --with openpyxl python test_10apr2021.py
 | 2 - Validate the Type 2 rule | [SQLite query](queries.sql) and sample below | Verified on 13 February and 10 April 2021. |
 | 3 - Import to SQLite | [Schema](schema.sql) and [CSV loader](load_sqlite.py) | Loading the February and April subset twice kept 10,905 readings. |
 | 4 - Incident workflow | [Incident schema](incidents.sql) and [manager](manage_incidents.py) | 20 incidents seeded from the validated Type 2 groups; status flow and Shimo worklist verified. |
-| 5 - Dashboard | [Streamlit app](dashboard_app.py) | Session and panel selector, Type 2 charts, flagged groups and incident worklist. |
+| 5 - Dashboard | [Streamlit app](dashboard_app.py) | Dark dashboard with 3D satellite overview, timeline, over-time charts, anomaly stats, session comparison and incident worklist. |
 
 **10 April 2021 data check.** Result of [test_10apr2021.py](test_10apr2021.py), the same checks as [test_23oct2020.py](test_23oct2020.py):
 
@@ -189,10 +189,10 @@ Incidents move through `detected -> assigned -> investigating -> resolved`, and 
 Run the app from the repository root:
 
 ```bash
-uv run --with streamlit --with pandas --with altair streamlit run dashboard_app.py
+uv run --with streamlit --with pandas --with plotly streamlit run dashboard_app.py
 ```
 
-The app reads `uguisu.db` read-only. Select a session and panel to see voltage and current with Type 2 flags, the flagged groups, and the incident worklist.
+The app reads `uguisu.db` read-only. It has five views: **Overview** (3D satellite with panel status, playable timeline and session switch), **Over time** (stacked voltage, current and temperature charts with anomaly bands, a voltage–current scatter and the Type 2 rule), **Anomalies** (average comparisons and distribution histograms), **Sessions** (three-session comparison and numbers table) and **Incidents** (the 20-incident worklist).
 
 <h2 id="evidence-and-pitch" align="center">◈ Evidence and pitch</h2>
 

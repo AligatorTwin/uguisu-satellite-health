@@ -8,10 +8,10 @@ From the repository root:
 
 ```sh
 uv run --no-project python docs/verify_evidence.py
-uv run --with streamlit --with pandas --with altair python docs/test_dashboard.py
+uv run --with streamlit --with pandas --with plotly python docs/test_dashboard.py
 ```
 
-The first script is read-only except for the integrity attempts, which are rolled back. It exits with status 0 only when the injection test and integrity demo pass. The second script runs the dashboard headlessly and checks the user story for two session/panel selections.
+The first script is read-only except for the integrity attempts, which are rolled back. It exits with status 0 only when the injection test and integrity demo pass. The second script runs the dashboard headlessly and checks all five views and the All-panels filter.
 
 ## Environment
 
@@ -139,8 +139,8 @@ AI assistance was used in this phase of the project through the Command Code cod
 | --- | --- | --- |
 | Incident schema (`incidents.sql`) | Drafted the tables, views, status trigger and checks | Seeded a copy of the database, ran the four invalid operations above, checked the trigger and constraints fire |
 | Incident manager (`manage_incidents.py`) | Drafted the CLI and SQL updates | Ran `seed`, `list`, `worklist`, `assign`, `start`, `resolve` and `show`; confirmed seed is idempotent and invalid transitions are rejected |
-| Dashboard (`dashboard_app.py`) | Drafted the single-page Streamlit app | Ran Streamlit's `AppTest` for two session/panel selections; checked the metrics matched the SQL counts |
-| Dashboard regression test (`docs/test_dashboard.py`) | Drafted the headless user-story test | Ran both selections; the test prints `PASS: dashboard user story` |
+| Dashboard (`dashboard_app.py`, `dashboard_*.py`, `dashboard.css`, `overview_component.*`) | Drafted the dark multi-view Streamlit dashboard with 3D satellite overview, Plotly charts and the incident worklist | Ran Streamlit's `AppTest` across all five views and the All-panels filter; checked screenshots of every view |
+| Dashboard regression test (`docs/test_dashboard.py`) | Drafted the headless user-story test | Ran it; the test prints `PASS: dashboard user story` |
 | Evidence (`docs/verify_evidence.py`) | Drafted the verification script | Re-ran it; all checks pass and the output is copied above |
 | Documentation | Drafted README sections, ER diagram, playbook and slides | Team still needs to confirm names, roles and final wording |
 

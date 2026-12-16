@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGUISU overview</title>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="panel">
+  <section class="see">
+    <div id="space"><div id="cube" aria-hidden="true"></div><div class="hint">Drag to turn the satellite</div></div>
+    <div id="list"></div>
+  </section>
+  <section class="time">
+    <div class="timehead">
+      <button class="btn" id="play" type="button" aria-label="Play through the session"></button>
+      <h2 class="grow" id="when"></h2>
+      <div class="seg" id="sessions" role="group" aria-label="Session"></div>
+    </div>
+    <div id="strips" role="slider" tabindex="0" aria-label="Time in the session" aria-valuemin="0"></div>
+    <div class="legend">
+      <span><i class="good"></i>Good: above 4 volts</span>
+      <span><i class="weak"></i>Weak (anomaly): 2 to 3 volts and almost no current</span>
+      <span><i class="low"></i>Low: everything else, mostly when it's dark</span>
+    </div>
+  </section>
+</div>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

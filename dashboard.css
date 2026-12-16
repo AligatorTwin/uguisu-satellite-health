@@ -1,0 +1,361 @@
+:root {
+  --page: #0b0e13;
+  --surface: #161a21;
+  --ink: #eef1f5;
+  --ink2: #a3abb9;
+  --grid: #282e38;
+  --axis: #4a5260;
+  --track: #1f242d;
+  --normal: #338ced;
+  --flag: #f0702c;
+  --low: #465062;
+  --wash: rgba(240, 112, 44, 0.16);
+  --band: rgba(255, 255, 255, 0.06);
+  --purple: #a78bfa;
+}
+
+.stApp {
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+#MainMenu,
+footer {
+  display: none !important;
+}
+
+.block-container {
+  max-width: 1168px;
+  padding: 1.25rem 24px 3rem;
+}
+
+[data-testid="stVerticalBlock"] {
+  gap: 0.75rem;
+}
+
+[data-testid="stMarkdownContainer"] > p {
+  margin: 0;
+}
+
+.ug-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.ug-header h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.ug-header svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.ug-lead {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 4px 0;
+  color: var(--ink);
+  max-width: none;
+  text-wrap: balance;
+}
+
+.ug-muted {
+  color: var(--ink2);
+  font-size: 15px;
+  margin: 0;
+  max-width: none;
+}
+
+.ug-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  color: var(--ink);
+}
+
+.ug-card h2,
+.ug-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.ug-card p {
+  color: var(--ink2);
+  font-size: 15px;
+  margin: 0;
+}
+
+.ug-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  color: var(--ink2);
+  margin: 10px 0 6px;
+}
+
+.ug-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ug-key {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink2);
+}
+
+.ug-key.normal {
+  background: var(--normal);
+}
+
+.ug-key.flag {
+  background: var(--flag);
+}
+
+.ug-key.box {
+  width: 12px;
+  height: 12px;
+  background: var(--band);
+  box-shadow: inset 0 0 0 1px var(--grid);
+}
+
+.ug-inline-label {
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+div[role="radiogroup"] {
+  background: var(--track) !important;
+  border-radius: 11px !important;
+  padding: 3px !important;
+  display: inline-flex !important;
+  gap: 0 !important;
+}
+
+div[role="radiogroup"] button[data-variant="segmented_control"] {
+  background: transparent !important;
+  color: var(--ink2) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  min-height: 34px !important;
+  padding: 4px 14px !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+}
+
+div[role="radiogroup"] button[data-variant="segmented_control"][aria-checked="true"] {
+  background: #ffffff !important;
+  color: #141820 !important;
+  font-weight: 600 !important;
+}
+
+div[role="radiogroup"] button[data-variant="segmented_control"][aria-checked="true"] p,
+div[role="radiogroup"] button[data-variant="segmented_control"][aria-checked="true"] span {
+  color: #141820 !important;
+}
+
+div[role="radiogroup"] button[data-variant="segmented_control"]:hover {
+  color: var(--ink) !important;
+}
+
+.st-key-view {
+  display: flex;
+  justify-content: flex-end;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] > div {
+  padding: 0 !important;
+}
+
+.stPlotlyChart {
+  background: transparent !important;
+}
+
+div[data-testid="stExpander"] {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 0;
+}
+
+div[data-testid="stExpander"] summary {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+div[data-testid="stExpander"] p,
+div[data-testid="stExpander"] li {
+  color: var(--ink);
+}
+
+.ug-table-wrap {
+  overflow-x: auto;
+}
+
+table.ug-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+table.ug-table th {
+  font-weight: 500;
+  color: var(--ink2);
+  font-size: 14px;
+  text-align: right;
+  padding: 6px 8px;
+}
+
+table.ug-table td {
+  border-top: 1px solid var(--grid);
+  padding: 9px 8px;
+  text-align: right;
+}
+
+table.ug-table th:first-child,
+table.ug-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+table.ug-table th:last-child,
+table.ug-table td:last-child {
+  padding-right: 0;
+}
+
+.ug-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+.ug-pair span {
+  color: var(--ink);
+}
+
+.ug-pair b {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ug-ratio {
+  height: 10px;
+  border-radius: 8px;
+  background: var(--track);
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.ug-ratio i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.ug-big {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-top: 6px;
+}
+
+.ug-kv {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.ug-kv dt {
+  color: var(--ink2);
+}
+
+.ug-kv dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ug-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ug-badge.critical {
+  background: var(--wash);
+  color: #ff8a55;
+}
+
+.ug-badge.warning {
+  background: var(--track);
+  color: var(--ink2);
+}
+
+.ug-badge.detected {
+  background: var(--track);
+  color: var(--ink2);
+}
+
+.ug-badge.assigned {
+  background: rgba(51, 140, 237, 0.16);
+  color: #79b8ff;
+}
+
+.ug-badge.investigating {
+  background: var(--wash);
+  color: #ff8a55;
+}
+
+.ug-badge.resolved {
+  background: rgba(51, 140, 237, 0.16);
+  color: #79b8ff;
+}

@@ -83,7 +83,7 @@ The database enforces the workflow with a status-transition trigger and checks: 
 Run from the repository root:
 
 ```sh
-uv run --with streamlit --with pandas --with altair streamlit run dashboard_app.py
+uv run --with streamlit --with pandas --with plotly streamlit run dashboard_app.py
 ```
 
-The app reads `uguisu.db` read-only and provides a session and panel selector, voltage, current and temperature charts with flagged readings marked, the Type 2 group table and the incident worklist. Set `UGUISU_DB` to point at another database.
+The app reads `uguisu.db` read-only and provides five views: Overview (3D satellite, panel status and playable timeline), Over time (voltage, current and temperature charts with anomaly bands and a voltage-current scatter), Anomalies (averages and distributions), Sessions (three-session comparison) and Incidents (the incident worklist). Set `UGUISU_DB` to point at another database.

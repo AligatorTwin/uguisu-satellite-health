@@ -39,7 +39,7 @@ cp uguisu.db rehearsal.db
 
 uv run --no-project python manage_incidents.py --db rehearsal.db worklist
 $env:UGUISU_DB = "rehearsal.db"   # PowerShell
-uv run --with streamlit --with pandas --with altair streamlit run dashboard_app.py
+uv run --with streamlit --with pandas --with plotly streamlit run dashboard_app.py
 ```
 
 For the fair, run the same commands against `uguisu.db` (or omit `UGUISU_DB`, because the app defaults to `uguisu.db`). Start the dashboard before the slot and keep the browser open.
@@ -58,11 +58,11 @@ For the fair, run the same commands against `uguisu.db` (or omit `UGUISU_DB`, be
 
 ### 1:00–3:00 — Use case 1: the operator's worklist (Shimo)
 
-Open the dashboard on the default view: **2020-10-23, +Y**. Point at the four metrics and the flagged red points.
+The dashboard opens on **Overview**. Point at the 3D satellite and the panel list: +Y is weak (orange), the other panels are good (blue), and the timeline is at 10 min.
 
 > I am Shimo, the mission operator. I do not need every raw reading. I need the incidents that are unresolved and critical, and I need to know who owns them.
 
-Show the **Incidents** tab. It lists 20 incidents; 7 are critical and unresolved. Optionally show the terminal worklist, which is the same view:
+Show the **Incidents** tab. It lists 20 incidents; the cards show 20 incidents, 7 critical, 20 open, 0 resolved. Optionally show the terminal worklist, which is the same view:
 
 ```sh
 uv run --no-project python manage_incidents.py --db uguisu.db worklist
@@ -80,17 +80,15 @@ Refresh the dashboard (press `R` in the browser). Incident 1 is now `assigned` a
 
 ### 3:00–5:30 — Use case 2: the engineer investigates (Engineer)
 
-Switch the dashboard to **2021-04-10, +Y**.
+Switch to the **Over time** tab. Select session **10 Apr 2021** and panel **+Y**.
 
 > I am the systems engineer. I open the panel that the operator assigned. The dashboard shows 598 flagged readings in six groups.
 
-Point at the voltage chart:
+Point at the three stacked charts:
 
-- Three consecutive voltages are inside the 2,000–3,000 mV window.
-- The middle current is below 50 mA.
-- The red points are exactly those readings.
-
-Open the **Type 2 groups** tab. Point at the first group and the 303-reading group.
+- The voltage chart highlights the 2,000–3,000 mV window in gray, and orange marks the flagged segments.
+- The current stays near 4.66 mA, below the 50 mA threshold.
+- The orange vertical bands are the six anomaly groups.
 
 Start and resolve the incident:
 
@@ -99,17 +97,17 @@ uv run --no-project python manage_incidents.py --db uguisu.db start 1
 uv run --no-project python manage_incidents.py --db uguisu.db resolve 1 --note "Panel +Y cell confirmed degraded; panel isolated"
 ```
 
-Refresh. Incident 1 is `resolved`, and the open count drops from 7 to 6.
+Refresh. On the **Incidents** tab incident 1 is `resolved`, and the open count drops from 7 to 6.
 
 > The event log records who assigned, who investigated and who resolved it. The trigger rejected any attempt to jump straight from detected to resolved.
 
 ### 5:30–7:00 — Use case 3: the analyst compares (Analyst)
 
-Switch to **2020-10-23, +X** and then **+Y**.
+Open the **Sessions** tab, keep Panel +Y and Show Voltage. The three cards show 556, 594 and 608 anomalies (10.3%–11.0% of readings), with 553, 589 and 598 on +Y. Then switch the Panel filter to +X to show that the anomaly problem is concentrated on +Y.
 
-> +X has zero flags. +Y has 553. Same satellite, same session, same eclipse. That is the point: the rule is not alarmed by darkness; it is alarmed by the combination of normal voltage and collapsed current.
+> On 23 October, +X has zero anomalies while +Y has 553. Same satellite, same session, same eclipse. The rule is not alarmed by darkness; it is alarmed by the combination of normal voltage and collapsed current.
 
-Switch to **2021-02-13, +Y** and show 589 flagged readings. Then point at the groups tab.
+Open the **Anomalies** tab for all sessions and all panels. The headline reads 1,758 readings with an anomaly and 14,542 without; the average current is 5 mA with an anomaly and 47 mA without. The histograms show the voltage cluster in the 2,000–3,000 mV band and the low-current cluster.
 
 > The rule survives three different sessions without retuning. That is why we trust it as a database rule and not a hand-tuned alarm.
 
@@ -132,7 +130,7 @@ Keep answers short; hand off to the owner of the area. Use the next section.
 | Failure | Fallback |
 | --- | --- |
 | Streamlit will not start | Use the terminal worklist and `manage_incidents.py`; show the committed CSV exports (`type2_groups.csv`, `type2_readings.csv`) and the phone recording |
-| Browser or port problem | Restart on another port: `streamlit run dashboard_app.py --server.port 8502` |
+| Browser or port problem | Restart on another port: `uv run --with streamlit --with pandas --with plotly streamlit run dashboard_app.py --server.port 8502` |
 | Database missing or corrupted | Rebuild from `data/UGUISU.xlsx` with the README rebuild commands |
 | Live status change fails | Show `docs/evidence.md` and the recorded run; keep the story moving |
 | Time running long | Cut use case 3 to one sentence and go straight to the ER diagram; never cut the demo and questions |
