@@ -39,7 +39,12 @@ def build_overview_html(readings, sessions):
                     code = 0
                 else:
                     code = 2
-                points.append([int(row.elapsed_seconds), int(round(row.voltage_mv)), code])
+                points.append([
+                    int(row.elapsed_seconds),
+                    int(round(row.voltage_mv)),
+                    code,
+                    round(float(row.current_ma or 0), 1),
+                ])
             session_data["panels"][panel] = points
         data["sessions"].append(session_data)
     json_data = json.dumps(data, separators=(",", ":"))

@@ -7,6 +7,7 @@
   --normal: #338ced;
   --flag: #f0702c;
   --low: #465062;
+  --eclipse: #333b48;
   --wash: rgba(240, 112, 44, 0.16);
 }
 
@@ -309,6 +310,7 @@ body {
 .strip-track i.good { background: var(--normal); }
 .strip-track i.weak { background: var(--flag); }
 .strip-track i.low { background: var(--low); }
+.strip-track i.eclipse { background: var(--eclipse); }
 
 .ticks {
   display: flex;
@@ -346,6 +348,7 @@ body {
 .legend i.good { background: var(--normal); }
 .legend i.weak { background: var(--flag); }
 .legend i.low { background: var(--low); }
+.legend i.eclipse { background: var(--eclipse); }
 
 #head {
   position: absolute;

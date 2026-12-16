@@ -104,33 +104,86 @@
     });
   }
 
+  function formatClock(time) {
+    const total = Math.max(0, Math.floor(time));
+    const minutes = Math.floor(total / 60);
+    const seconds = total % 60;
+    return minutes + ":" + String(seconds).padStart(2, "0");
+  }
+
+  function computeDarkTimes(session) {
+    const counts = {};
+    for (const panel of PANELS) {
+      for (const p of session.panels[panel]) {
+        const t = p[0];
+        if (!counts[t]) counts[t] = { total: 0, low: 0 };
+        counts[t].total += 1;
+        if (p[2] === 2) counts[t].low += 1;
+      }
+    }
+    const dark = new Set();
+    for (const t of Object.keys(counts)) {
+      const c = counts[t];
+      if (c.total === PANELS.length && c.low === c.total) dark.add(Number(t));
+    }
+    return dark;
+  }
+
+  function pointKind(p, darkTimes) {
+    const code = p[2];
+    if (code === 0) return "good";
+    if (code === 1) return "weak";
+    return darkTimes.has(p[0]) ? "eclipse" : "low";
+  }
+
+  const KIND_LABELS = {
+    good: "Good",
+    weak: "Weak/anomaly",
+    low: "Low",
+    eclipse: "Dark/eclipse"
+  };
+
   function buildStrips() {
     const session = sessions[sessionIndex];
     maxTime = sessionMax(session);
+    const darkTimes = computeDarkTimes(session);
     const rows = [];
     for (const panel of PANELS) {
       const points = session.panels[panel];
       const segments = [];
       if (points.length) {
         let from = points[0][0];
-        let code = points[0][2];
+        let kind = pointKind(points[0], darkTimes);
+        let sumV = points[0][1];
+        let sumI = points[0][3] || 0;
+        let count = 1;
         for (let i = 1; i < points.length; i += 1) {
           const t = points[i][0];
-          const nextCode = points[i][2];
-          if (t > from && nextCode !== code) {
-            segments.push([from, t, code]);
+          const nextKind = pointKind(points[i], darkTimes);
+          if (t > from && nextKind !== kind) {
+            segments.push([from, t, kind, sumV / count, sumI / count]);
             from = t;
-            code = nextCode;
+            kind = nextKind;
+            sumV = points[i][1];
+            sumI = points[i][3] || 0;
+            count = 1;
+          } else {
+            sumV += points[i][1];
+            sumI += points[i][3] || 0;
+            count += 1;
           }
         }
-        segments.push([from, maxTime, code]);
+        segments.push([from, maxTime, kind, sumV / count, sumI / count]);
       }
       const marks = [];
       for (const segment of segments) {
         const left = Math.max(0, Math.min(100, (segment[0] / maxTime) * 100));
         const width = Math.max(0, Math.min(100 - left, ((segment[1] - segment[0]) / maxTime) * 100));
-        const kind = ["good", "weak", "low"][segment[2]];
-        marks.push('<i class="' + kind + '" style="left:' + left + '%;width:' + width + '%;"></i>');
+        const segKind = segment[2];
+        const label = KIND_LABELS[segKind] || segKind;
+        const title = pretty(panel) + " " + formatClock(segment[0]) + "–" + formatClock(segment[1]) +
+          " · " + label + " · " + (segment[3] / 1000).toFixed(1) + " V, " + segment[4].toFixed(0) + " mA avg";
+        marks.push('<i class="' + segKind + '" title="' + title + '" style="left:' + left + '%;width:' + width + '%;"></i>');
       }
       rows.push('<div class="strip"><b>' + pretty(panel) + '</b><div class="strip-track">' + marks.join("") + '</div></div>');
     }
