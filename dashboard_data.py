@@ -10,7 +10,7 @@ import streamlit as st
 DEFAULT_DB = Path(__file__).with_name("uguisu.db")
 DB_PATH = Path(os.environ.get("UGUISU_DB", DEFAULT_DB))
 PANELS = ("+X", "-X", "+Y", "+Z", "-Z")
-VIEWS = ("Overview", "Over time", "Anomalies", "Sessions", "Incidents")
+VIEWS = ("Overview", "Over time", "Anomalies", "Sessions", "Incidents", "Library")
 SESSION_LABELS = {
     "2020-10-23": "23 Oct 2020",
     "2021-02-13": "13 Feb 2021",

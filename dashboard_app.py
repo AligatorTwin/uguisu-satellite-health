@@ -30,6 +30,7 @@ def main():
         from dashboard_views_extra import (
             render_anomalies,
             render_incidents,
+            render_library,
             render_notes,
             render_sessions,
         )
@@ -76,6 +77,8 @@ def main():
         render_sessions(readings, groups, sessions)
     elif view == "Incidents":
         render_incidents(readings, groups, incidents)
+    elif view == "Library":
+        render_library()
     render_notes()
 
 

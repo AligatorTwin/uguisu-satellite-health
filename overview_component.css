@@ -7,7 +7,7 @@
   --normal: #338ced;
   --flag: #f0702c;
   --low: #465062;
-  --eclipse: #333b48;
+  --eclipse: #7357d8;
   --wash: rgba(240, 112, 44, 0.16);
 }
 
@@ -311,6 +311,21 @@ body {
 .strip-track i.weak { background: var(--flag); }
 .strip-track i.low { background: var(--low); }
 .strip-track i.eclipse { background: var(--eclipse); }
+
+.view-seg { position: absolute; top: 14px; left: 14px; z-index: 6; display: flex; background: var(--track); border-radius: 11px; padding: 3px; }
+.view-seg button { border: 0; background: none; color: var(--ink2); font: inherit; font-size: 14px; font-weight: 600; padding: 5px 14px; border-radius: 8px; cursor: pointer; }
+.view-seg button.active { background: #fff; color: #141820; }
+#orbit { position: absolute; inset: 0; z-index: 0; }
+#orbit svg { width: 100%; height: 100%; display: block; }
+#cube { z-index: 1; }
+#space .hint { z-index: 2; }
+[hidden] { display: none !important; }
+.chip.eclipse i { background: var(--eclipse); }
+.chip.eclipse { color: var(--ink); }
+.row.eclipse { background: rgba(115, 87, 216, 0.12); }
+.track i.eclipse { background: var(--eclipse); }
+#when span { font-size: 15px; font-weight: 400; color: var(--ink2); }
+#orbit-sat[data-eclipse="true"] rect { stroke: var(--eclipse); }
 
 .ticks {
   display: flex;

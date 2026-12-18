@@ -18,6 +18,9 @@
   let lastX = 0;
   let lastY = 0;
   let maxTime = 600;
+  let eclipseTimes = new Set();
+  let viewMode = "satellite";
+  const ECLIPSE_COLOR = "#7357d8";
 
   const cube = document.getElementById("cube");
   const list = document.getElementById("list");
@@ -25,6 +28,10 @@
   const when = document.getElementById("when");
   const play = document.getElementById("play");
   const sessionsEl = document.getElementById("sessions");
+  const orbit = document.getElementById("orbit");
+  const orbitSat = document.getElementById("orbit-sat");
+  const spaceHint = document.getElementById("space-hint");
+  const viewSeg = document.querySelector(".view-seg");
 
   const faceDefs = [
     ["+Z", "rotateX(90deg) translateZ(86px)", ""],
@@ -118,7 +125,7 @@
         const t = p[0];
         if (!counts[t]) counts[t] = { total: 0, low: 0 };
         counts[t].total += 1;
-        if (p[2] === 2) counts[t].low += 1;
+        if (p[1] < 1500) counts[t].low += 1;
       }
     }
     const dark = new Set();
@@ -140,13 +147,14 @@
     good: "Good",
     weak: "Weak/anomaly",
     low: "Low",
-    eclipse: "Dark/eclipse"
+    eclipse: "Eclipse"
   };
 
   function buildStrips() {
     const session = sessions[sessionIndex];
     maxTime = sessionMax(session);
     const darkTimes = computeDarkTimes(session);
+    eclipseTimes = darkTimes;
     const rows = [];
     for (const panel of PANELS) {
       const points = session.panels[panel];
@@ -204,30 +212,61 @@
     strips.setAttribute("aria-valuetext", formatWhen(currentTime));
   }
 
+  function updateOrbit(time, eclipse) {
+    if (!orbitSat) return;
+    const fraction = Math.max(0, Math.min(1, time / maxTime));
+    const angle = fraction * Math.PI * 2 + Math.PI;
+    const x = 250 + 150 * Math.cos(angle);
+    const y = 190 + 58 * Math.sin(angle);
+    orbitSat.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
+    orbitSat.dataset.eclipse = eclipse ? "true" : "false";
+  }
+
   function updateView() {
     const session = sessions[sessionIndex];
     const rows = [];
+    let eclipseNow = false;
     for (const panel of PANELS) {
       const reading = readingAt(session.panels[panel], currentTime);
       const code = reading[2];
+      const pTime = reading[0];
+      const eclipse = code === 2 && eclipseTimes.has(pTime);
+      if (eclipse) eclipseNow = true;
+      const kind = code === 0 ? "good" : code === 1 ? "weak" : eclipse ? "eclipse" : "low";
+      const color = kind === "eclipse" ? ECLIPSE_COLOR : COLORS[code];
+      const label = kind === "eclipse" ? "Eclipse" : NAMES[code];
+      const glyph = kind === "eclipse" ? "☾" : GLYPHS[code];
       const face = faces[panel];
       if (face) {
-        face.style.setProperty("--fill", COLORS[code]);
+        face.style.setProperty("--fill", color);
         face.querySelector("span").textContent = (reading[1] / 1000).toFixed(1) + " V";
       }
-      const kind = ["good", "weak", "low"][code];
       const fill = Math.max(0, Math.min(100, (reading[1] / 6000) * 100));
-      const alertClass = code === 1 ? " alert" : "";
+      const rowClass = "row" + (code === 1 ? " alert" : "") + (kind === "eclipse" ? " eclipse" : "");
       rows.push(
-        '<div class="row' + alertClass + '"><b>' + pretty(panel) +
-        '</b><span class="chip ' + kind + '"><i>' + GLYPHS[code] + '</i>' + NAMES[code] +
+        '<div class="' + rowClass + '"><b>' + pretty(panel) +
+        '</b><span class="chip ' + kind + '"><i>' + glyph + '</i>' + label +
         '</span><span class="track"><i class="' + kind + '" style="width:' + fill.toFixed(1) +
         '%;"></i></span><span class="v">' + (reading[1] / 1000).toFixed(1) + ' V</span></div>'
       );
     }
     list.innerHTML = rows.join("");
-    when.textContent = formatWhen(currentTime);
+    when.innerHTML = formatClock(currentTime) + ' <span>of ' + formatClock(maxTime) + ' minutes</span>';
     updateHead();
+    updateOrbit(currentTime, eclipseNow);
+  }
+
+  if (viewSeg) {
+    viewSeg.addEventListener("click", function (event) {
+      const button = event.target.closest("button[data-view]");
+      if (!button) return;
+      viewMode = button.dataset.view;
+      viewSeg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("active", b === button); });
+      const orbitMode = viewMode === "orbit";
+      if (orbit) orbit.hidden = !orbitMode;
+      if (cube) cube.hidden = orbitMode;
+      if (spaceHint) spaceHint.hidden = orbitMode;
+    });
   }
 
   function tick(now) {

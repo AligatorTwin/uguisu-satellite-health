@@ -1,6 +1,7 @@
 """Additional views for the UGUISU dashboard."""
 
 import html
+from pathlib import Path
 
 import streamlit as st
 
@@ -237,6 +238,40 @@ def render_sessions(readings, groups, sessions):
         f"<thead><tr><th></th>{header}</tr></thead><tbody>{body}</tbody></table></div></div>",
         unsafe_allow_html=True,
     )
+
+
+LIBRARY_CAPTIONS = [
+    "Coast and deep blue ocean",
+    "The Sun next to Earth's edge",
+    "Coastline with a wide bay",
+    "Coast below the horizon",
+    "Thin lines of cloud over the ocean",
+    "The Sun and Earth in one photo",
+    "An island under clouds",
+    "Swirling clouds",
+    "Land and sunlight on the water",
+    "Looking straight into the Sun",
+    "Long rows of clouds",
+    "Islands and coast at Earth's edge",
+]
+
+
+def render_library():
+    st.markdown(
+        '<h2 class="ug-lead">Photos from orbit</h2>'
+        '<p class="ug-muted">Earth, coastline, cloud and Sun images from the orbit view. '
+        "Captions follow the reference gallery.</p>",
+        unsafe_allow_html=True,
+    )
+    folder = Path(__file__).resolve().parent / "docs" / "assets" / "library"
+    columns = st.columns(4)
+    for index, caption in enumerate(LIBRARY_CAPTIONS):
+        image = folder / f"library-{index + 1:02d}.jpg"
+        with columns[index % 4]:
+            if image.exists():
+                st.image(str(image), caption=caption, width="stretch")
+            else:
+                st.caption(caption)
 
 
 def render_incidents(readings, groups, incidents):
