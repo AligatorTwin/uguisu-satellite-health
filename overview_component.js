@@ -64,7 +64,7 @@
         result = Math.max(result, points[points.length - 1][0]);
       }
     }
-    return result + 5;
+    return result;
   }
 
   function readingAt(points, time) {
@@ -150,6 +150,27 @@
     eclipse: "Eclipse"
   };
 
+  function eclipseRuns(times) {
+    const sorted = Array.from(times).map(Number).sort(function (a, b) { return a - b; });
+    const runs = [];
+    let start = null;
+    let prev = null;
+    for (const t of sorted) {
+      if (start === null) {
+        start = t;
+        prev = t;
+      } else if (t - prev <= 5) {
+        prev = t;
+      } else {
+        runs.push([start, Math.min(prev + 5, maxTime)]);
+        start = t;
+        prev = t;
+      }
+    }
+    if (start !== null) runs.push([start, Math.min(prev + 5, maxTime)]);
+    return runs;
+  }
+
   function buildStrips() {
     const session = sessions[sessionIndex];
     maxTime = sessionMax(session);
@@ -196,7 +217,13 @@
       rows.push('<div class="strip"><b>' + pretty(panel) + '</b><div class="strip-track">' + marks.join("") + '</div></div>');
     }
     const minutes = Math.round(maxTime / 300) * 5;
-    strips.innerHTML = rows.join("") + '<div class="ticks"><span>Start</span><span>' + minutes + ' minutes</span></div><div id="head"></div>';
+    const phaseLabels = eclipseRuns(darkTimes).map(function (run) {
+      const center = (run[0] + run[1]) / 2;
+      const frac = Math.max(0, Math.min(1, center / maxTime));
+      const mins = Math.round((run[1] - run[0]) / 60);
+      return '<span class="eclipse-label" data-frac="' + frac.toFixed(4) + '">Eclipse, ' + mins + ' min</span>';
+    }).join("");
+    strips.innerHTML = rows.join("") + '<div class="ticks"><span>Start</span><span>' + minutes + ' minutes</span></div>' + phaseLabels + '<div id="head"></div>';
     strips.setAttribute("aria-valuemax", String(maxTime));
   }
 
@@ -208,6 +235,10 @@
     const trackRect = track.getBoundingClientRect();
     const fraction = Math.max(0, Math.min(1, currentTime / maxTime));
     head.style.left = (trackRect.left - stripRect.left + fraction * trackRect.width) + "px";
+    strips.querySelectorAll(".eclipse-label").forEach(function (label) {
+      const labelFraction = parseFloat(label.dataset.frac || "0");
+      label.style.left = (trackRect.left - stripRect.left + labelFraction * trackRect.width) + "px";
+    });
     strips.setAttribute("aria-valuenow", String(Math.round(currentTime)));
     strips.setAttribute("aria-valuetext", formatWhen(currentTime));
   }
@@ -266,6 +297,19 @@
       if (orbit) orbit.hidden = !orbitMode;
       if (cube) cube.hidden = orbitMode;
       if (spaceHint) spaceHint.hidden = orbitMode;
+    });
+  }
+
+  const intro = document.getElementById("ld-intro");
+  const introOpen = document.getElementById("ld-open");
+  let introSeen = false;
+  try { introSeen = window.sessionStorage.getItem("uguisuIntroSeen") === "1"; } catch (error) {}
+  if (intro && introSeen) intro.hidden = true;
+  if (introOpen && intro) {
+    introOpen.addEventListener("click", function () {
+      intro.classList.add("ld-out");
+      try { window.sessionStorage.setItem("uguisuIntroSeen", "1"); } catch (error) {}
+      window.setTimeout(function () { intro.hidden = true; }, 650);
     });
   }
 
@@ -332,6 +376,7 @@
 
   const space = document.getElementById("space");
   space.addEventListener("pointerdown", function (event) {
+    if (event.target.closest(".view-seg, button, a, input")) return;
     draggingCube = true;
     lastX = event.clientX;
     lastY = event.clientY;

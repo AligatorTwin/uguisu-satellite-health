@@ -327,6 +327,62 @@ body {
 #when span { font-size: 15px; font-weight: 400; color: var(--ink2); }
 #orbit-sat[data-eclipse="true"] rect { stroke: var(--eclipse); }
 
+.panel { position: relative; }
+#ld-intro {
+  position: absolute; inset: 0; z-index: 50; overflow: hidden;
+  background: #05080e; color: #fff; display: block;
+  transition: opacity .6s ease;
+}
+#ld-intro.ld-out { opacity: 0; pointer-events: none; }
+.ld-stars {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 34%, #cfe0ff, transparent),
+    radial-gradient(1.4px 1.4px at 41% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 22%, #cfe0ff, transparent),
+    radial-gradient(1.2px 1.2px at 73% 7%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 29%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 94% 13%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 6% 41%, #fff, transparent),
+    radial-gradient(1px 1px at 34% 47%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 19% 4%, #cfe0ff, transparent);
+}
+.ld-sun {
+  position: absolute; left: -170px; top: 110px; width: 540px; height: 540px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,233,184,.95), rgba(240,112,44,.30) 36%, rgba(11,14,19,0) 70%);
+}
+.ld-earth {
+  position: absolute; left: 50%; top: 43%; width: 232px; height: 232px; margin: -116px 0 0 -116px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #3f86e0, #123a78 55%, #081a3a 78%);
+  box-shadow: 0 0 60px rgba(90,150,255,.35), inset -30px -30px 70px rgba(0,0,0,.55);
+}
+.ld-orbit {
+  position: absolute; left: 50%; top: 43%; width: 372px; height: 156px; margin: -78px 0 0 -186px;
+  border: 1.5px solid rgba(255,255,255,.22); border-radius: 50%; transform: rotate(-18deg);
+}
+.ld-sat {
+  position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 3px; background: #eef1f5; border: 2px solid #338ced; box-shadow: 0 0 10px rgba(124,108,240,.8);
+}
+.ld-words {
+  position: absolute; left: 0; right: 0; bottom: 30px; padding: 0 24px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+}
+.ld-words strong { font-size: 38px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+.ld-words p { margin: 0; font-size: 16px; color: #c9d6ea; max-width: 560px; }
+.ld-words button {
+  border: 0; border-radius: 13px; background: #fff; color: #0b1220; font-weight: 700;
+  font-size: 16px; min-height: 50px; padding: 0 26px; cursor: pointer; margin-top: 4px;
+}
+.ld-words small { font-size: 12px; color: #8fa0bd; }
+.eclipse-label {
+  position: absolute; bottom: 2px; transform: translateX(-50%); z-index: 3;
+  font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  background: var(--surface); padding: 1px 8px; border-radius: 6px; pointer-events: none;
+}
+
 .ticks {
   display: flex;
   justify-content: space-between;
